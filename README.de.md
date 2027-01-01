@@ -31,9 +31,12 @@ Auf dem Bedienfeld:
 - **Motor** und **Zimmerlicht:** Tempo der Scheibe und Helligkeit im Raum.
 - **Fuß:** orange, schwarz oder cremeweiß.
 - **Brummen:** das Motorgeräusch, anfangs aus.
-- **Vollbild:** nur die Lampe, sonst nichts.
+- **Nur Lampe** (`H`): blendet das Bedienfeld aus. Am Handy geht sie ins Vollbild, hoch oder quer.
+- **Vollbild:** Vollbild am Computer.
 
 ![Dieselbe Lampe bei Zimmerlicht mit cremeweißem Fuß](bilder/zimmerlicht.jpg)
+
+<img src="bilder/handy.jpg" width="300" alt="Vollbild am Handy: im Hochformat wachsen die Fasern höher">
 
 ## Selbst betreiben
 
@@ -50,7 +53,7 @@ Die Einstellungen bleiben im Browser (`localStorage`). Die Seite verschickt nich
 
 Läuft es ruckelig? In `index.html` die Faserzahl `N` senken. Touch-Geräte bekommen 1.500.
 
-Geprüft in Chrome unter Linux. Andere Browser und echte Handys sind noch nicht getestet.
+Getestet in Chrome unter Linux und auf einem Galaxy S20 (60 Bilder/s, hoch und quer). Auf dem iPhone ungetestet.
 
 ## Lizenz
 

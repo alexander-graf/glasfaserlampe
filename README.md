@@ -31,9 +31,12 @@ On the panel:
 - **Motor** and **Zimmerlicht:** wheel speed and room light.
 - **Fuß:** base in orange, black or cream.
 - **Brummen:** the hum of the motor, off by default.
-- **Vollbild:** nothing but the lamp, full screen.
+- **Nur Lampe** (`H`): hides the panel. On a phone it goes full screen, upright or sideways.
+- **Vollbild:** full screen on a computer.
 
 ![The same lamp with the room light on and a cream base](bilder/zimmerlicht.jpg)
+
+<img src="bilder/handy.jpg" width="300" alt="Full screen on a phone: in portrait the fibers grow taller">
 
 ## Run it yourself
 
@@ -50,7 +53,7 @@ Your settings stay in your browser (`localStorage`). The page sends nothing anyw
 
 Too slow on your machine? Lower `N`, the number of fibers, in `index.html`. Touch devices get 1,500.
 
-Checked in Chrome on Linux. Other browsers and real phones haven't been tested yet.
+Tested in Chrome on Linux and on a Galaxy S20 (60 fps, portrait and landscape). Not tested on iPhone.
 
 ## License
 

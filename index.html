@@ -11,8 +11,8 @@
 @font-face{font-family:Righteous;src:url(fonts/righteous.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color-scheme:dark;background:#1c0f08;color:#f6e3bd;font:16px/1.4 Jost,Futura,"Century Gothic",sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
-#stage{position:relative;overflow:hidden;background:#120905}
+body{margin:0;color-scheme:dark;background:#1c0f08;color:#f6e3bd;font:16px/1.4 Jost,Futura,"Century Gothic",sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#stage{user-select:none;-webkit-user-select:none;position:relative;overflow:hidden;background:#120905}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas.drag{cursor:grabbing}
 header{position:absolute;z-index:1;left:max(4vw,16px);top:max(2.5vh,14px);pointer-events:none;max-width:270px;text-shadow:0 1px 8px #120905}
@@ -29,24 +29,50 @@ header p{margin:0;font-size:15px}
 #wheel path:focus{outline:none}
 #wheel path:focus-visible{stroke:#fff;stroke-width:5}
 label{display:grid;gap:2px;font-size:15px;font-weight:500}
-input[type=range]{appearance:none;width:150px;height:32px;background:none;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#241105}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#241105}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:28px;margin-top:-11px;border:0;border-radius:4px;background:linear-gradient(90deg,#cfc6b8 45%,#3b2a1c 45% 55%,#cfc6b8 55%)}
-input[type=range]::-moz-range-thumb{width:20px;height:28px;border:0;border-radius:4px;background:linear-gradient(90deg,#cfc6b8 45%,#3b2a1c 45% 55%,#cfc6b8 55%)}
+input[type=range]{appearance:none;width:130px;height:28px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#241105}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#241105}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:20px;margin-top:-8px;border:0;border-radius:4px;background:linear-gradient(90deg,#cfc6b8 45%,#3b2a1c 45% 55%,#cfc6b8 55%)}
+input[type=range]::-moz-range-thumb{width:14px;height:20px;border:0;border-radius:4px;background:linear-gradient(90deg,#cfc6b8 45%,#3b2a1c 45% 55%,#cfc6b8 55%)}
 select,button{font:500 16px Jost,Futura,sans-serif;height:44px;border-radius:8px;border:1px solid #241105;background:#2e1709;color:inherit;padding:0 14px;cursor:pointer}
 button:hover,select:hover{background:#40210e}
 button[aria-pressed=true]{background:#e36a1c;color:#1f0d03}
 :is(button,select,input):focus-visible{outline:3px solid #ffd97a;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
+#sl{display:flex;flex-wrap:wrap;gap:4px 22px}
+#klapp{position:absolute;z-index:1;right:max(12px,env(safe-area-inset-right));bottom:10px;height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#2e1709b3;font-size:15px}
+#klapp svg{width:18px;height:18px;flex:none}
+body.zu{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}
+body.zu :is(#panel,header,#home),body.zu #klapp span,#stage:fullscreen #klapp span{display:none!important}
+body.zu #klapp,#stage:fullscreen #klapp{width:44px;height:44px;padding:0;justify-content:center;opacity:.5}
+#klapp:focus-visible{opacity:1!important}
+@media(hover:hover){#klapp:hover{opacity:1!important}}
+header p{transition:opacity .8s}
+header.weg p{opacity:0}
+/* Handy hochkant: Scheibe und Regler in einer Reihe, Knöpfe im Raster */
 @media(max-width:640px){
- #panel{gap:8px 14px;padding-block:10px}
- #wheel{width:76px;height:76px}
- #sl{flex:1 1 160px}.row{justify-content:center}input[type=range]{width:100%}
+ #panel{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px 14px;padding-block:8px}
+ #wheel{width:62px;height:62px}
+ #sl{display:grid;gap:0}
+ #sl label{grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px}
+ input[type=range]{width:100%;height:31px}
+ .row{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:auto}
+ .row:has(select){grid-auto-columns:minmax(0,1fr)}
+ select,button{padding:0 8px;height:38px}
  header p{font-size:14px}
 }
-#sl{display:flex;flex-wrap:wrap;gap:4px 22px}
-@media(max-width:640px){#sl{display:grid;gap:0}}
+/* Handy quer: Bedienfeld als Spalte rechts */
+@media(max-height:480px) and (orientation:landscape){
+ body{grid-template:minmax(0,1fr)/minmax(0,1fr) 270px}
+ #panel{display:grid;grid-template-columns:64px minmax(0,1fr);align-content:center;gap:6px 12px;padding:6px max(12px,env(safe-area-inset-right)) 6px 12px;border-top:0;border-left:3px solid #d9651d;overflow-y:auto}
+ #wheel{width:64px;height:64px}
+ #sl{display:grid;gap:0}#sl label{grid-template-columns:78px minmax(0,1fr);align-items:center;gap:8px}
+ input[type=range]{width:100%;height:30px}
+ .row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .row:last-child:not(:has(#full)){grid-template-columns:repeat(3,auto)}
+ select,button{padding:0 8px;height:40px}
+ h1{font-size:24px}header p{font-size:14px;max-width:190px}
+}
 </style>
 </head>
 <body>
@@ -54,6 +80,7 @@ button[aria-pressed=true]{background:#e36a1c;color:#1f0d03}
 <canvas id="c" tabindex="0" aria-label="Glasfaserlampe. Pfeiltasten drehen, Leertaste schaltet, P pustet."></canvas>
 <header><h1>Glasfaserlampe</h1><p id="hint">Streich durch die Fasern. Ziehen dreht, Klicken pustet, ein Klick auf den Fuß schaltet.</p></header>
 <a id="home" href="https://alexandergraf.de/" target="_blank" rel="noopener">← alexandergraf.de</a>
+<button id="klapp" title="Bedienfeld ein- und ausblenden (H)"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h14M2 13h14M6 2.5v5M12 10.5v5"/></svg><span>Nur Lampe</span></button>
 <p id="err" hidden>Diese Lampe braucht WebGL 2. Bitte im Browser die Hardwarebeschleunigung einschalten.</p>
 </main>
 <section id="panel" aria-label="Bedienung">
@@ -77,17 +104,18 @@ button[aria-pressed=true]{background:#e36a1c;color:#1f0d03}
 {
 const $=i=>document.getElementById(i), cv=$('c'), stage=$('stage');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, touch=matchMedia('(pointer:coarse)').matches;
-if(touch)$('hint').textContent='Streich mit einem Finger durch die Fasern. Zwei Finger drehen, Antippen pustet, der Fuß schaltet.';
+if(touch)$('hint').textContent='Ein Finger streicht, zwei drehen. Antippen pustet, der Fuß schaltet.';
 
 /* ---------- Farbscheibe ---------- */
 const FOILS=['#ff2a1a','#ff7a00','#ffc81e','#3ddc4a','#12d6c8','#2a6bff','#8a3cff','#ff2fa0','#fff1d6'];
 const SETS={'Original':['#ff2a1a','#ffc81e','#3ddc4a','#12d6c8','#2a6bff','#ff2fa0'],'Sonnenuntergang':['#ff2a1a','#ff7a00','#ffc81e','#ff7a00','#ff2fa0','#8a3cff'],'Lagune':['#12d6c8','#2a6bff','#3ddc4a','#12d6c8','#fff1d6','#2a6bff'],'Warmweiß':Array(6).fill('#fff1d6')};
-const st={cols:SETS.Original.slice(),foil:'Original',speed:calm?0:30,room:32,body:0,on:true};
+const st={cols:SETS.Original.slice(),foil:'Original',speed:calm?0:30,room:32,body:0,on:true,zu:false};
 try{const s=JSON.parse(localStorage.getItem('glasfaser')||'{}');
  if(Array.isArray(s.cols)&&s.cols.length===6&&s.cols.every(c=>FOILS.includes(c)))st.cols=s.cols;
  if(s.foil in SETS||s.foil==='Eigene')st.foil=s.foil;
  if(s.speed>=0&&s.speed<=100&&!calm)st.speed=+s.speed;
  if(s.room>=0&&s.room<=100)st.room=+s.room;
+ st.zu=s.zu===true;
  if([0,1,2].includes(s.body))st.body=s.body;}catch{}
 const save=()=>{try{localStorage.setItem('glasfaser',JSON.stringify(st))}catch{}};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
@@ -116,6 +144,15 @@ $('sound').onclick=()=>{const on=$('sound').ariaPressed!=='true';$('sound').aria
 function power(){st.on=!st.on;$('power').ariaPressed=String(st.on);click()}
 $('power').onclick=power;
 $('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();p?.catch(()=>{})};
+
+/* Knopf im Bild: Bedienfeld weg oder wieder da, im Vollbild: zurück */
+const klapp=z=>{st.zu=z;document.body.classList.toggle('zu',z);$('klapp').ariaLabel=z?'Bedienfeld einblenden':'Nur Lampe zeigen';save()};
+const handy=touch&&!!stage.requestFullscreen; /* am Handy gleich ins Vollbild, sonst bleiben die Browserleisten */
+if(handy)$('full').remove();
+$('klapp').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ else if(handy&&!st.zu)stage.requestFullscreen({navigationUI:'hide'}).catch(()=>klapp(true));else klapp(!st.zu)};
+addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=='SELECT')klapp(!st.zu)});
+klapp(st.zu);
 
 /* ---------- WebGL ---------- */
 const gl=cv.getContext('webgl2',{antialias:true,alpha:false});
@@ -199,13 +236,17 @@ const vEmpty=gl.createVertexArray();
 
 const N=touch?1500:2600,SEG=18,R=1.78,rnd=Math.random;
 const tip=new Float32Array(N*3),ctl=new Float32Array(N*3),bun=new Float32Array(N*3),D=new Float32Array(N*3),V=new Float32Array(N*3);
-for(let i=0;i<N;i++){const j=i*3,ro=Math.sqrt((i+.5)/N),ph=i*2.399963+rnd()*.25,c=Math.cos(ph),s=Math.sin(ph);
- const th=Math.min(ro*1.95+(rnd()-.5)*.16,2.02),L=R*(.86+.16*rnd()),q=Math.sin(th)*L;
- tip[j]=c*q;tip[j+1]=1.24+Math.cos(th)*L*.98+.06;tip[j+2]=s*q;
- const o=Math.sin(Math.min(th,1.57))*L*.42;ctl[j]=c*o;ctl[j+1]=1.24+L*(.5+.16*Math.sin(th));ctl[j+2]=s*o;
- bun[j]=c*ro;bun[j+1]=s*ro;bun[j+2]=rnd()}
+const TH=new Float32Array(N),LE=new Float32Array(N);
+for(let i=0;i<N;i++){const j=i*3,ro=Math.sqrt((i+.5)/N),ph=i*2.399963+rnd()*.25;
+ TH[i]=Math.min(ro*1.95+(rnd()-.5)*.16,2.02);LE[i]=R*(.86+.16*rnd());bun[j]=Math.cos(ph)*ro;bun[j+1]=Math.sin(ph)*ro;bun[j+2]=rnd()}
+/* hoch: 0 = breite Kuppel, 1 = schlank und hoch (Hochformat) */
+function shape(hoch){const kx=1-.24*hoch,ky=1+.42*hoch;
+ for(let i=0;i<N;i++){const j=i*3,l=Math.hypot(bun[j],bun[j+1]),c=bun[j]/l,s=bun[j+1]/l,th=TH[i],L=LE[i],q=Math.sin(th)*L*kx,y=Math.cos(th)*L*.98,o=Math.sin(Math.min(th,1.57))*L*.42*kx;
+  tip[j]=c*q;tip[j+1]=1.3+(y>0?y*ky:y);tip[j+2]=s*q;
+  ctl[j]=c*o;ctl[j+1]=1.24+L*(.5+.16*Math.sin(th))*ky;ctl[j+2]=s*o}
+ for(const[b,d]of[[tBuf,tip],[cBuf,ctl]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,d)}}
 const vFib=gl.createVertexArray();gl.bindVertexArray(vFib);
-buf(Float32Array.from({length:SEG+1},(_,i)=>i/SEG),0,1);buf(tip,1,3,1);buf(ctl,2,3,1);buf(bun,3,3,1);const dBuf=buf(D,4,3,1,gl.DYNAMIC_DRAW);
+buf(Float32Array.from({length:SEG+1},(_,i)=>i/SEG),0,1);const tBuf=buf(tip,1,3,1),cBuf=buf(ctl,2,3,1);buf(bun,3,3,1);const dBuf=buf(D,4,3,1,gl.DYNAMIC_DRAW);
 
 const vBase=gl.createVertexArray();gl.bindVertexArray(vBase);
 const A=[],NN=[],M=[];
@@ -218,10 +259,10 @@ for(const[pr,m]of[[[[.6,0],[.645,.02],[.65,.06]],2],[bead(.625,.095,.035,.038),1
 buf(new Float32Array(A),0,3);buf(new Float32Array(NN),1,3);buf(new Float32Array(M),2,1);
 
 /* ---------- Kamera ---------- */
-let W=1,H=1,E=[0,2.3,8],F=[0,0,-1],U=[0,1,0],S=[1,1];
+let form=-1,W=1,H=1,E=[0,2.3,8],F=[0,0,-1],U=[0,1,0],S=[1,1];
 function size(){const r=stage.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*q;cv.height=H*q;
- const f=3.4,as=W/H;S=[f/as,f];const dist=Math.max(f*1.86,f*2.06/as);
- const look=1.52,dy=.11*dist;E=[0,look+dy,dist];const l=Math.hypot(dy,dist);F=[0,-dy/l,-dist/l];U=[0,dist/l,-dy/l]}
+ const f=3.4,as=W/H;S=[f/as,f];const g=Math.min(Math.max((1-as)/.45,0),1);if(g!==form)shape(form=g);
+ const dist=Math.max(f*(1.7+.38*g),f*(1.98-.44*g)/as),look=1.5+.38*g,dy=.11*dist;E=[0,look+dy,dist];const l=Math.hypot(dy,dist);F=[0,-dy/l,-dist/l];U=[0,dist/l,-dy/l]}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 
 /* ---------- Bedienung am Bild ---------- */
@@ -232,7 +273,7 @@ function ray(x,y,local=true){const d=[x/S[0],F[1]+U[1]*y/S[1],F[2]+U[2]*y/S[1]],
 function onBase(x,y){const[o,d]=ray(x,y,false),t=-(o[0]*d[0]+o[2]*d[2])/(d[0]*d[0]+d[2]*d[2]),px=o[0]+d[0]*t,py=o[1]+d[1]*t;return py>-.15&&py<1.05&&Math.abs(px)<.2+.45*Math.pow(1-Math.max(py,0)/1.05,1.9)}
 function gust(x,y,k=1){const[o,d]=ray(x,y);for(let i=0;i<N;i++){const j=i*3,a=tip[j]-o[0],b=tip[j+1]-o[1],c=tip[j+2]-o[2],q=a*d[0]+b*d[1]+c*d[2],u=a-d[0]*q,v=b-d[1]*q,w=c-d[2]*q,r2=u*u+v*v+w*w,f=k*5*Math.exp(-r2*1.1)*(.6+.8*rnd());
  V[j]+=d[0]*f+u*f*.7;V[j+1]+=d[1]*f+v*f*.7;V[j+2]+=d[2]*f+w*f*.7}}
-cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);act.set(e.pointerId,[x,y]);try{cv.setPointerCapture(e.pointerId)}catch{}
+cv.addEventListener('pointerdown',e=>{if(touch)document.querySelector('header').classList.add('weg');const[x,y]=pos(e);act.set(e.pointerId,[x,y]);try{cv.setPointerCapture(e.pointerId)}catch{}
  if(act.size===1)moved=0;else moved=1;turning=e.pointerType==='mouse'||act.size>1;lx=e.clientX;ptr.x=x;ptr.y=y;if(turning)cv.classList.add('drag')});
 cv.addEventListener('pointermove',e=>{const[x,y]=pos(e),down=act.has(e.pointerId);
  if(down){const p=act.get(e.pointerId);moved+=Math.hypot((x-p[0])*W,(y-p[1])*H)/2;
